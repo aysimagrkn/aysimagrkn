@@ -4,9 +4,7 @@
 
 </div>
 
-<p align="center">
-  <img src="./assets/neon-sakura.gif" width="800" alt="Anime-style cyberpunk night: a girl with headphones works on her laptop under a cherry blossom tree above a neon city" />
-</p>
+
 
 <p align="center">
 <img src="./.github/assets/readme-aura-component-1-434bd9a7.svg" width="400" height="204" /><img src="./.github/assets/readme-aura-component-2-05fde6a1.svg" width="400" height="204" /><img src="./.github/assets/readme-aura-component-3-83b9b4b1.svg" width="400" height="204" /><img src="./.github/assets/readme-aura-component-4-757cb362.svg" width="400" height="204" />
