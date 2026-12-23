@@ -432,10 +432,10 @@
           </g>
         </svg>
         <div style={{ display: 'flex', flexDirection: 'column', width: 244, padding: '20px 0 18px 20px' }}>
-          <span style={{ fontSize: 10.5, color: '#f5d0fe', letterSpacing: 2 }}>SYS-04 // CLOUD</span>
-          <span style={{ fontSize: 21, fontWeight: 700, color: '#f5d0fe', marginTop: 10, letterSpacing: -0.4 }}>OpenTorrent</span>
-          <span style={{ fontSize: 13, color: '#e9d5ff', marginTop: 8, lineHeight: 1.5, maxWidth: 205 }}>Live IP tracking & maintenance prototype</span>
-          <div style={{ display: 'flex', gap: 6, marginTop: 'auto' }}><span style={tag}>live ip</span><span style={tag}>prototype</span></div>
+          <span style={{ fontSize: 10.5, color: '#f5d0fe', letterSpacing: 2 }}>SYS-04 // GAME</span>
+          <span style={{ fontSize: 19, fontWeight: 700, color: '#f5d0fe', marginTop: 10, letterSpacing: -0.4 }}>Horror Visual Novel</span>
+          <span style={{ fontSize: 13, color: '#e9d5ff', marginTop: 8, lineHeight: 1.5, maxWidth: 205 }}>2D horror story game prototype, built with Flask</span>
+          <div style={{ display: 'flex', gap: 6, marginTop: 'auto' }}><span style={tag}>Flask</span><span style={tag}>2D</span><span style={tag}>horror</span><span style={tag}>prototype</span></div>
         </div>
       </div>
     </div>
