@@ -313,10 +313,10 @@
           </g>
         </svg>
         <div style={{ display: 'flex', flexDirection: 'column', width: 244, padding: '20px 0 18px 20px' }}>
-          <span style={{ fontSize: 10.5, color: '#22d3ee', letterSpacing: 2 }}>SYS-01 // HONEYPOT</span>
-          <span style={{ fontSize: 21, fontWeight: 700, color: '#ffffff', marginTop: 10, letterSpacing: -0.4 }}>Guardpot Recorder</span>
-          <span style={{ fontSize: 13, color: '#e9d5ff', marginTop: 8, lineHeight: 1.5 }}>Honeypot & log monitoring app</span>
-          <div style={{ display: 'flex', gap: 6, marginTop: 'auto' }}><span style={tag}>JS</span><span style={tag}>XML</span><span style={tag}>HTML</span></div>
+          <span style={{ fontSize: 10.5, color: '#22d3ee', letterSpacing: 2 }}>SYS-01 // DEMO CENTER</span>
+          <span style={{ fontSize: 18, fontWeight: 700, color: '#ffffff', marginTop: 10, letterSpacing: -0.4 }}>Demo Center Developer</span>
+          <span style={{ fontSize: 13, color: '#e9d5ff', marginTop: 8, lineHeight: 1.5 }}>Developing a demo center platform</span>
+          <div style={{ display: 'flex', gap: 4, marginTop: 'auto' }}><span style={tag}>Go</span><span style={tag}>React</span><span style={tag}>PostgreSQL</span><span style={tag}>Git</span></div>
         </div>
       </div>
     </div>
