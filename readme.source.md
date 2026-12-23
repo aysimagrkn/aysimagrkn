@@ -1,70 +1,78 @@
 ```aura width=800 height=360
-<div style={{ position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', width: '100%', height: '100%', background: '#08080d', borderRadius: 20, overflow: 'hidden', fontFamily: 'Inter, sans-serif' }}>
+<div style={{ position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', width: '100%', height: '100%', background: 'linear-gradient(135deg, #060918 0%, #120c2b 55%, #091329 100%)', borderRadius: 20, overflow: 'hidden', fontFamily: 'Inter, sans-serif', border: '1px solid rgba(216, 180, 254, 0.22)' }}>
   <style>{`
-    @keyframes orb-a { 0%, 100% { transform: translate(0, 0); opacity: 0.6; } 50% { transform: translate(28px, -22px); opacity: 0.9; } }
-    @keyframes orb-b { 0%, 100% { transform: translate(0, 0); opacity: 0.5; } 50% { transform: translate(-22px, 18px); opacity: 0.75; } }
-    @keyframes orb-c { 0%, 100% { transform: translate(0, 0); opacity: 0.35; } 50% { transform: translate(16px, -28px); opacity: 0.6; } }
-    @keyframes ring-blink { 0%, 100% { opacity: 0.06; } 50% { opacity: 0.18; } }
-    @keyframes ring-blink-b { 0%, 100% { opacity: 0.04; } 50% { opacity: 0.12; } }
-    @keyframes dot-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    @keyframes orb-a { 0%, 100% { transform: translate(0, 0); opacity: 0.65; } 50% { transform: translate(24px, -18px); opacity: 0.95; } }
+    @keyframes orb-b { 0%, 100% { transform: translate(0, 0); opacity: 0.5; } 50% { transform: translate(-20px, 16px); opacity: 0.8; } }
+    @keyframes ring-pulse { 0%, 100% { opacity: 0.12; } 50% { opacity: 0.32; } }
+    @keyframes petal-drift { 0%, 100% { transform: translate(0, 0) rotate(0deg); opacity: 0.55; } 50% { transform: translate(-14px, 18px) rotate(18deg); opacity: 0.9; } }
     #hero-o1 { animation: orb-a 9s ease-in-out infinite; }
     #hero-o2 { animation: orb-b 11s ease-in-out infinite 0.8s; }
-    #hero-o3 { animation: orb-a 8s ease-in-out infinite 2s; }
-    #hero-o4 { animation: orb-b 13s ease-in-out infinite 0.4s; }
-    #hero-o5 { animation: orb-c 7s ease-in-out infinite 1.2s; }
-    #hr1 { animation: ring-blink 8s ease-in-out infinite; }
-    #hr2 { animation: ring-blink 8s ease-in-out infinite 1.4s; }
-    #hr3 { animation: ring-blink-b 8s ease-in-out infinite 2.8s; }
-    #hr4 { animation: ring-blink-b 8s ease-in-out infinite 4.2s; }
-    #hr5 { animation: ring-blink-b 10s ease-in-out infinite 5.6s; }
-    #hero-dot { animation: dot-spin 20s linear infinite; }
+    #hero-o3 { animation: orb-a 10s ease-in-out infinite 1.6s; }
+    #hr1 { animation: ring-pulse 7s ease-in-out infinite; }
+    #hr2 { animation: ring-pulse 8.5s ease-in-out infinite 1.4s; }
+    #hr3 { animation: ring-pulse 10s ease-in-out infinite 2.8s; }
+    #sakura-1 { animation: petal-drift 8s ease-in-out infinite; }
+    #sakura-2 { animation: petal-drift 10s ease-in-out infinite 2s; }
   `}</style>
 
   <svg width="800" height="360" style={{ position: 'absolute', top: 0, left: 0 }}>
     <defs>
-      <radialGradient id="hg1" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stopColor="rgba(108,195,130,0.55)" />
-        <stop offset="100%" stopColor="rgba(108,195,130,0)" />
+      <radialGradient id="hg-purple" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stopColor="rgba(139, 92, 246, 0.55)" />
+        <stop offset="100%" stopColor="rgba(139, 92, 246, 0)" />
       </radialGradient>
-      <radialGradient id="hg2" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stopColor="rgba(230,100,115,0.5)" />
-        <stop offset="100%" stopColor="rgba(230,100,115,0)" />
+      <radialGradient id="hg-lilac" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stopColor="rgba(216, 180, 254, 0.42)" />
+        <stop offset="100%" stopColor="rgba(216, 180, 254, 0)" />
       </radialGradient>
-      <radialGradient id="hg3" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stopColor="rgba(195,155,255,0.35)" />
-        <stop offset="100%" stopColor="rgba(195,155,255,0)" />
+      <radialGradient id="hg-gold" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stopColor="rgba(250, 204, 21, 0.25)" />
+        <stop offset="100%" stopColor="rgba(250, 204, 21, 0)" />
       </radialGradient>
-      <radialGradient id="hg4" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stopColor="rgba(255,195,110,0.28)" />
-        <stop offset="100%" stopColor="rgba(255,195,110,0)" />
-      </radialGradient>
-      <radialGradient id="hg5" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stopColor="rgba(80,160,220,0.3)" />
-        <stop offset="100%" stopColor="rgba(80,160,220,0)" />
+      <radialGradient id="hg-navy" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stopColor="rgba(30, 58, 138, 0.45)" />
+        <stop offset="100%" stopColor="rgba(30, 58, 138, 0)" />
       </radialGradient>
     </defs>
-    <ellipse id="hero-o1" cx="110" cy="310" rx="260" ry="200" fill="url(#hg1)" />
-    <ellipse id="hero-o2" cx="710" cy="70" rx="230" ry="190" fill="url(#hg2)" />
-    <ellipse id="hero-o3" cx="620" cy="330" rx="200" ry="160" fill="url(#hg3)" />
-    <ellipse id="hero-o4" cx="200" cy="55" rx="190" ry="150" fill="url(#hg4)" />
-    <ellipse id="hero-o5" cx="400" cy="340" rx="170" ry="130" fill="url(#hg5)" />
-    <circle id="hr1" cx="400" cy="178" r="52"  fill="none" stroke="rgba(255,255,255,0.9)" strokeWidth="0.7" />
-    <circle id="hr2" cx="400" cy="178" r="92"  fill="none" stroke="rgba(255,255,255,0.9)" strokeWidth="0.7" />
-    <circle id="hr3" cx="400" cy="178" r="138" fill="none" stroke="rgba(255,255,255,0.9)" strokeWidth="0.7" />
-    <circle id="hr4" cx="400" cy="178" r="192" fill="none" stroke="rgba(255,255,255,0.9)" strokeWidth="0.7" />
-    <circle id="hr5" cx="400" cy="178" r="256" fill="none" stroke="rgba(255,255,255,0.9)" strokeWidth="0.7" />
-    <g id="hero-dot">
-      <circle cx="400" cy="126" r="2.5" fill="rgba(255,255,255,0.5)" />
+
+    <ellipse id="hero-o1" cx="130" cy="310" rx="250" ry="180" fill="url(#hg-purple)" />
+    <ellipse id="hero-o2" cx="680" cy="75" rx="230" ry="170" fill="url(#hg-lilac)" />
+    <ellipse id="hero-o3" cx="420" cy="45" rx="210" ry="130" fill="url(#hg-gold)" />
+    <ellipse cx="640" cy="320" rx="220" ry="150" fill="url(#hg-navy)" />
+
+    <circle id="hr1" cx="400" cy="180" r="88" fill="none" stroke="rgba(253, 224, 71, 0.65)" strokeWidth="0.8" />
+    <circle id="hr2" cx="400" cy="180" r="145" fill="none" stroke="rgba(216, 180, 254, 0.55)" strokeWidth="0.8" />
+    <circle id="hr3" cx="400" cy="180" r="215" fill="none" stroke="rgba(255, 255, 255, 0.35)" strokeWidth="0.7" />
+
+    {/* Hilal (Ay) */}
+    <path d="M695 54 A22 22 0 1 0 715 92 A17 17 0 1 1 695 54 Z" fill="#fde68a" opacity="0.92" />
+
+    {/* Yıldızlar */}
+    <circle cx="110" cy="74" r="2.2" fill="#ffffff" opacity="0.9" />
+    <circle cx="172" cy="118" r="1.5" fill="#fde68a" opacity="0.85" />
+    <circle cx="628" cy="126" r="1.8" fill="#e9d5ff" opacity="0.9" />
+    <circle cx="728" cy="242" r="2" fill="#ffffff" opacity="0.8" />
+    <circle cx="94" cy="248" r="1.6" fill="#fde68a" opacity="0.75" />
+
+    {/* Sakura yaprakları */}
+    <g id="sakura-1">
+      <path d="M148 164 C156 152, 174 156, 172 170 C164 178, 152 174, 148 164 Z" fill="#f5d0fe" opacity="0.65" />
+      <path d="M668 192 C676 182, 690 186, 686 198 C678 204, 670 200, 668 192 Z" fill="#e9d5ff" opacity="0.6" />
+    </g>
+    <g id="sakura-2">
+      <path d="M224 294 C232 284, 246 288, 242 299 C234 306, 226 302, 224 294 Z" fill="#f5d0fe" opacity="0.5" />
+      <path d="M578 72 C586 64, 598 68, 594 78 C588 84, 580 80, 578 72 Z" fill="#fde68a" opacity="0.45" />
     </g>
   </svg>
 
   <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', zIndex: 10 }}>
-    <span style={{ fontSize: 60, fontWeight: 700, color: '#ffffff', letterSpacing: -2, lineHeight: 1 }}>{(github && github.user && (github.user.name || github.user.login)) || 'GitHub Developer'}</span>
-    <span style={{ fontSize: 13, color: 'rgba(255,255,255,0.4)', marginTop: 16, letterSpacing: 5, textTransform: 'uppercase', fontWeight: 300 }}>design · code · create</span>
-    <div style={{ display: 'flex', gap: 8, marginTop: 30 }}>
-      <span style={{ padding: '5px 16px', background: 'rgba(255,255,255,0.04)', color: 'rgba(255,255,255,0.55)', borderRadius: 100, fontSize: 11, border: '1px solid rgba(255,255,255,0.09)', letterSpacing: 1 }}>minimalism</span>
-      <span style={{ padding: '5px 16px', background: 'rgba(255,255,255,0.04)', color: 'rgba(255,255,255,0.55)', borderRadius: 100, fontSize: 11, border: '1px solid rgba(255,255,255,0.09)', letterSpacing: 1 }}>open source</span>
-      <span style={{ padding: '5px 16px', background: 'rgba(255,255,255,0.04)', color: 'rgba(255,255,255,0.55)', borderRadius: 100, fontSize: 11, border: '1px solid rgba(255,255,255,0.09)', letterSpacing: 1 }}>web</span>
+    <span style={{ fontSize: 11, color: '#fde68a', letterSpacing: 4, textTransform: 'uppercase', marginBottom: 10, opacity: 0.9 }}>☽ nocturnal infosec & systems ✦</span>
+    <span style={{ fontSize: 56, fontWeight: 700, color: '#ffffff', letterSpacing: -1.5, lineHeight: 1.05 }}>Aysima Görkan</span>
+    <span style={{ fontSize: 13, color: '#e9d5ff', marginTop: 14, letterSpacing: 4.5, textTransform: 'uppercase', fontWeight: 400, opacity: 0.85 }}>cybersecurity · networks · cryptography</span>
+    <div style={{ display: 'flex', gap: 10, marginTop: 26 }}>
+      <span style={{ padding: '6px 16px', background: 'rgba(139, 92, 246, 0.18)', color: '#f3e8ff', borderRadius: 100, fontSize: 11, border: '1px solid rgba(250, 204, 21, 0.35)', letterSpacing: 1 }}>infosec student</span>
+      <span style={{ padding: '6px 16px', background: 'rgba(255, 255, 255, 0.06)', color: '#ffffff', borderRadius: 100, fontSize: 11, border: '1px solid rgba(216, 180, 254, 0.3)', letterSpacing: 1 }}>honeypots & qa</span>
+      <span style={{ padding: '6px 16px', background: 'rgba(30, 58, 138, 0.38)', color: '#fde68a', borderRadius: 100, fontSize: 11, border: '1px solid rgba(250, 204, 21, 0.28)', letterSpacing: 1 }}>linux & c/python</span>
     </div>
   </div>
 </div>
@@ -72,190 +80,94 @@
 
 ```aura width=800 height=220
 <div style={{ display: 'flex', flexDirection: 'row', gap: 16, width: '100%', height: '100%', fontFamily: 'Inter, sans-serif' }}>
-  <style>{`
-    @keyframes about-orb-l { 0%, 100% { transform: translate(0,0); opacity: 0.65; } 50% { transform: translate(20px,-14px); opacity: 0.9; } }
-    @keyframes about-orb-r { 0%, 100% { transform: translate(0,0); opacity: 0.55; } 50% { transform: translate(-16px,12px); opacity: 0.8; } }
-    @keyframes about-ring { 0%, 100% { opacity: 0.07; } 50% { opacity: 0.2; } }
-    @keyframes about-ring-b { 0%, 100% { opacity: 0.04; } 50% { opacity: 0.13; } }
-    @keyframes cursor-blink { 0%, 100% { opacity: 1; } 49% { opacity: 1; } 50% { opacity: 0; } 99% { opacity: 0; } }
-    #ab-o1 { animation: about-orb-l 8s ease-in-out infinite; }
-    #ab-o2 { animation: about-orb-r 10s ease-in-out infinite 1s; }
-    #ab-o3 { animation: about-orb-l 7s ease-in-out infinite 2s; }
-    #ab-r1 { animation: about-ring 7s ease-in-out infinite; }
-    #ab-r2 { animation: about-ring 7s ease-in-out infinite 2s; }
-    #ab-r3 { animation: about-ring-b 7s ease-in-out infinite 3.5s; }
-    #ab-cursor { animation: cursor-blink 1.1s step-end infinite; }
-  `}</style>
-
-  <div style={{ position: 'relative', display: 'flex', flex: 1, height: '100%', background: '#08080d', borderRadius: 16, overflow: 'hidden' }}>
-    <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExbmVyNmVtYnVubXg1Mmw1MTZ5Y29hdXN0dzJlOTFtNzVmNWwycmgxbyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/fVsVfxVwz40I24GT7X/giphy.gif" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.35 }} />
+  <div style={{ position: 'relative', display: 'flex', flex: 1, height: '100%', background: 'linear-gradient(145deg, #090e24 0%, #1a1038 100%)', borderRadius: 16, overflow: 'hidden', border: '1px solid rgba(216, 180, 254, 0.22)' }}>
     <svg width="100%" height="220" style={{ position: 'absolute', top: 0, left: 0 }}>
       <defs>
-        <radialGradient id="ab-gl" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="rgba(108,195,130,0.6)" />
-          <stop offset="100%" stopColor="rgba(108,195,130,0)" />
+        <radialGradient id="ab-p" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="rgba(168, 85, 247, 0.45)" />
+          <stop offset="100%" stopColor="rgba(168, 85, 247, 0)" />
         </radialGradient>
-        <radialGradient id="ab-gr" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="rgba(230,100,115,0.5)" />
-          <stop offset="100%" stopColor="rgba(230,100,115,0)" />
-        </radialGradient>
-        <radialGradient id="ab-gb" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="rgba(195,155,255,0.35)" />
-          <stop offset="100%" stopColor="rgba(195,155,255,0)" />
+        <radialGradient id="ab-g" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="rgba(250, 204, 21, 0.25)" />
+          <stop offset="100%" stopColor="rgba(250, 204, 21, 0)" />
         </radialGradient>
       </defs>
-      <ellipse id="ab-o1" cx="40"  cy="180" rx="130" ry="110" fill="url(#ab-gl)" />
-      <ellipse id="ab-o2" cx="320" cy="40"  rx="120" ry="100" fill="url(#ab-gr)" />
-      <ellipse id="ab-o3" cx="260" cy="200" rx="100" ry="90"  fill="url(#ab-gb)" />
-      <circle id="ab-r1" cx="165" cy="110" r="38"  fill="none" stroke="rgba(255,255,255,0.9)" strokeWidth="0.7" />
-      <circle id="ab-r2" cx="165" cy="110" r="65"  fill="none" stroke="rgba(255,255,255,0.9)" strokeWidth="0.7" />
-      <circle id="ab-r3" cx="165" cy="110" r="100" fill="none" stroke="rgba(255,255,255,0.9)" strokeWidth="0.7" />
+      <ellipse cx="470" cy="45" rx="160" ry="120" fill="url(#ab-p)" />
+      <ellipse cx="90" cy="195" rx="140" ry="100" fill="url(#ab-g)" />
+      <path d="M495 36 A14 14 0 1 0 508 60 A11 11 0 1 1 495 36 Z" fill="#fde68a" opacity="0.85" />
     </svg>
     <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 28px', zIndex: 10 }}>
-      <span style={{ fontSize: 11, color: 'rgba(255,255,255,0.35)', letterSpacing: 3, textTransform: 'uppercase', marginBottom: 10 }}>about</span>
-      <span style={{ fontSize: 22, fontWeight: 600, color: '#ffffff', lineHeight: 1.3 }}>Building things</span>
-      <span style={{ fontSize: 22, fontWeight: 600, color: '#ffffff', lineHeight: 1.3 }}>that matter.</span>
-      <div style={{ display: 'flex', alignItems: 'center', marginTop: 14 }}>
-        <span style={{ fontSize: 13, color: 'rgba(255,255,255,0.45)', fontFamily: 'monospace' }}>{'> open to collaborations'}</span>
-        <span id="ab-cursor" style={{ fontSize: 13, color: 'rgba(255,255,255,0.6)', fontFamily: 'monospace', marginLeft: 1 }}>_</span>
+      <span style={{ fontSize: 11, color: '#fde68a', letterSpacing: 3, textTransform: 'uppercase', marginBottom: 8 }}>about · ankara</span>
+      <span style={{ fontSize: 21, fontWeight: 600, color: '#ffffff', lineHeight: 1.3 }}>Information Security Technology</span>
+      <span style={{ fontSize: 14, color: '#e9d5ff', lineHeight: 1.5, marginTop: 6, opacity: 0.9 }}>Ostim Teknik Üniversitesi · Ağ güvenliği, kriptografi, log analizi ve zafiyet/QA testleri.</span>
+      <div style={{ display: 'flex', alignItems: 'center', marginTop: 12 }}>
+        <span style={{ fontSize: 12, color: '#fde68a', fontFamily: 'monospace' }}>{'> guardpot · subnetra · netice-dns'}</span>
       </div>
     </div>
   </div>
 
   <div style={{ display: 'flex', flexDirection: 'column', gap: 16, width: 220, flexShrink: 0 }}>
-    <div style={{ position: 'relative', display: 'flex', flex: 1, background: '#08080d', borderRadius: 16, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }}>
-      <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExZW95cTRnOXM1dTc1YTFwNjRkcGNkN2RqYjdhdTB3NTc3NDFiNjFxYyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/h58dtf5vTpjulO4M5o/giphy.gif" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.3 }} />
-      <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', zIndex: 10 }}>
-        <span style={{ fontSize: 32, fontWeight: 700, color: '#ffffff' }}>🎯</span>
-        <span style={{ fontSize: 11, color: 'rgba(255,255,255,0.4)', letterSpacing: 2, textTransform: 'uppercase', marginTop: 4 }}>always learning</span>
+    <div style={{ position: 'relative', display: 'flex', flex: 1, background: 'linear-gradient(135deg, #120d2e, #24144c)', borderRadius: 16, overflow: 'hidden', alignItems: 'center', justifyContent: 'center', border: '1px solid rgba(216, 180, 254, 0.25)' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+        <span style={{ fontSize: 26, color: '#fde68a' }}>✦ ☽ ✦</span>
+        <span style={{ fontSize: 11, color: '#f3e8ff', letterSpacing: 2, textTransform: 'uppercase', marginTop: 6 }}>defense & craft</span>
       </div>
     </div>
-    <div style={{ position: 'relative', display: 'flex', flex: 1, background: '#08080d', borderRadius: 16, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }}>
-      <img src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExemdhbXMwdWNkaDA5eTM4Y3ZjYnYzNTR5YnB0M21jdzlrd2gyczQxNyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/VGh13y4IVFZzCACfTX/giphy.gif" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.3 }} />
-      <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', zIndex: 10 }}>
-        <span style={{ fontSize: 32, fontWeight: 700, color: '#ffffff' }}>⭐</span>
-        <span style={{ fontSize: 11, color: 'rgba(255,255,255,0.4)', letterSpacing: 2, textTransform: 'uppercase', marginTop: 4 }}>craft matters</span>
+    <div style={{ position: 'relative', display: 'flex', flex: 1, background: 'linear-gradient(135deg, #0b1433, #1b123b)', borderRadius: 16, overflow: 'hidden', alignItems: 'center', justifyContent: 'center', border: '1px solid rgba(250, 204, 21, 0.28)' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+        <span style={{ fontSize: 26, color: '#f5d0fe' }}>❀</span>
+        <span style={{ fontSize: 11, color: '#fde68a', letterSpacing: 2, textTransform: 'uppercase', marginTop: 6 }}>always learning</span>
       </div>
     </div>
   </div>
 </div>
 ```
 
-```aura width=800 height=200
-<div style={{ position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', width: '100%', height: '100%', background: '#08080d', borderRadius: 20, overflow: 'hidden', fontFamily: 'Inter, sans-serif' }}>
-  <style>{`
-    @keyframes stack-orb { 0%, 100% { transform: translate(0,0); opacity: 0.45; } 50% { transform: translate(18px,-14px); opacity: 0.7; } }
-    @keyframes stack-orb-b { 0%, 100% { transform: translate(0,0); opacity: 0.4; } 50% { transform: translate(-14px,10px); opacity: 0.65; } }
-    @keyframes chip-appear { 0% { opacity: 0; transform: translateY(8px); } 100% { opacity: 1; transform: translateY(0); } }
-    #st-o1 { animation: stack-orb 10s ease-in-out infinite; }
-    #st-o2 { animation: stack-orb-b 12s ease-in-out infinite 1s; }
-    #st-o3 { animation: stack-orb 9s ease-in-out infinite 2.5s; }
-    #st-o4 { animation: stack-orb-b 11s ease-in-out infinite 0.5s; }
-  `}</style>
-  <svg width="800" height="200" style={{ position: 'absolute', top: 0, left: 0 }}>
-    <defs>
-      <radialGradient id="sg1" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stopColor="rgba(108,195,130,0.4)" />
-        <stop offset="100%" stopColor="rgba(108,195,130,0)" />
-      </radialGradient>
-      <radialGradient id="sg2" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stopColor="rgba(230,100,115,0.35)" />
-        <stop offset="100%" stopColor="rgba(230,100,115,0)" />
-      </radialGradient>
-      <radialGradient id="sg3" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stopColor="rgba(80,160,220,0.3)" />
-        <stop offset="100%" stopColor="rgba(80,160,220,0)" />
-      </radialGradient>
-      <radialGradient id="sg4" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stopColor="rgba(195,155,255,0.3)" />
-        <stop offset="100%" stopColor="rgba(195,155,255,0)" />
-      </radialGradient>
-    </defs>
-    <ellipse id="st-o1" cx="80"  cy="160" rx="160" ry="120" fill="url(#sg1)" />
-    <ellipse id="st-o2" cx="730" cy="50"  rx="150" ry="120" fill="url(#sg2)" />
-    <ellipse id="st-o3" cx="640" cy="170" rx="140" ry="110" fill="url(#sg3)" />
-    <ellipse id="st-o4" cx="180" cy="40"  rx="130" ry="100" fill="url(#sg4)" />
-  </svg>
-  <span style={{ fontSize: 11, color: 'rgba(255,255,255,0.3)', letterSpacing: 4, textTransform: 'uppercase', marginBottom: 20, zIndex: 10 }}>stack</span>
-  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'center', zIndex: 10, maxWidth: 680 }}>
-    {(github && github.languages && github.languages.length > 0
-      ? github.languages.slice(0, 10).map(function(l) { return l.name; })
-      : ['TypeScript', 'React', 'Node.js', 'Rust', 'Go', 'PostgreSQL', 'Docker', 'Figma', 'SVG', 'CSS']
-    ).map((tech, i) => (
-      <span key={i} style={{ padding: '7px 18px', background: 'rgba(255,255,255,0.04)', color: 'rgba(255,255,255,0.65)', borderRadius: 100, fontSize: 12, border: '1px solid rgba(255,255,255,0.08)', letterSpacing: 0.5 }}>{tech}</span>
+```aura width=800 height=230
+<div style={{ position: 'relative', display: 'flex', flexDirection: 'column', justifyContent: 'center', width: '100%', height: '100%', padding: '0 24px', background: 'linear-gradient(135deg, #070b1d 0%, #120c2b 100%)', borderRadius: 20, overflow: 'hidden', fontFamily: 'Inter, sans-serif', border: '1px solid rgba(216, 180, 254, 0.2)' }}>
+  <span style={{ fontSize: 11, color: '#fde68a', letterSpacing: 3.5, textTransform: 'uppercase', marginBottom: 14 }}>selected projects</span>
+  <div style={{ display: 'flex', flexDirection: 'row', gap: 12, width: '100%' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', flex: 1, padding: 14, borderRadius: 14, background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(216,180,254,0.22)' }}>
+      <span style={{ fontSize: 14, fontWeight: 700, color: '#ffffff' }}>Guardpot Recorder</span>
+      <span style={{ fontSize: 11, color: '#e9d5ff', marginTop: 6, lineHeight: 1.4 }}>Honeypot & log izleme uygulaması (JS, XML, HTML)</span>
+    </div>
+    <div style={{ display: 'flex', flexDirection: 'column', flex: 1, padding: 14, borderRadius: 14, background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(250,204,21,0.25)' }}>
+      <span style={{ fontSize: 14, fontWeight: 700, color: '#fde68a' }}>SubNetra</span>
+      <span style={{ fontSize: 11, color: '#e9d5ff', marginTop: 6, lineHeight: 1.4 }}>IPv4 / IPv6 ağ ve alt ağ hesaplayıcı CLI (Python)</span>
+    </div>
+    <div style={{ display: 'flex', flexDirection: 'column', flex: 1, padding: 14, borderRadius: 14, background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(216,180,254,0.22)' }}>
+      <span style={{ fontSize: 14, fontWeight: 700, color: '#ffffff' }}>NETICE DNS</span>
+      <span style={{ fontSize: 11, color: '#e9d5ff', marginTop: 6, lineHeight: 1.4 }}>DNS sorgulama, kayıt ve kullanıcı yönetimi aracı</span>
+    </div>
+    <div style={{ display: 'flex', flexDirection: 'column', flex: 1, padding: 14, borderRadius: 14, background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(250,204,21,0.25)' }}>
+      <span style={{ fontSize: 14, fontWeight: 700, color: '#f5d0fe' }}>OpenTorrent</span>
+      <span style={{ fontSize: 11, color: '#e9d5ff', marginTop: 6, lineHeight: 1.4 }}>Canlı IP izleme & bakım modlu prototip (Flask)</span>
+    </div>
+  </div>
+</div>
+```
+
+```aura width=800 height=225
+<div style={{ position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', width: '100%', height: '100%', padding: '0 28px', background: 'linear-gradient(135deg, #080c20 0%, #170e36 100%)', borderRadius: 20, overflow: 'hidden', fontFamily: 'Inter, sans-serif', border: '1px solid rgba(216, 180, 254, 0.2)' }}>
+  <span style={{ fontSize: 11, color: '#fde68a', letterSpacing: 3.5, textTransform: 'uppercase', marginBottom: 12 }}>languages & security stack</span>
+  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'center', maxWidth: 720 }}>
+    {['Python', 'C', 'Linux (Kali / Ubuntu / Pardus)', 'SQL & MariaDB', 'JavaScript', 'React & Vite', 'Wireshark', 'Nmap', 'Burp Suite', 'Git'].map((tech, i) => (
+      <span key={i} style={{ padding: '6px 14px', background: 'rgba(139, 92, 246, 0.16)', color: '#ffffff', borderRadius: 100, fontSize: 11.5, border: '1px solid rgba(216, 180, 254, 0.35)' }}>{tech}</span>
+    ))}
+  </div>
+  <span style={{ fontSize: 10.5, color: '#fde68a', letterSpacing: 2.5, textTransform: 'uppercase', marginTop: 16, marginBottom: 8 }}>learning & exploring</span>
+  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'center', maxWidth: 700 }}>
+    {['Rust', 'Go', 'TypeScript', 'Low-Level Crypto', 'Assembly'].map((tech, i) => (
+      <span key={i} style={{ padding: '5px 14px', background: 'rgba(250, 204, 21, 0.1)', color: '#fef08a', borderRadius: 100, fontSize: 11, border: '1px solid rgba(250, 204, 21, 0.4)' }}>{tech}</span>
     ))}
   </div>
 </div>
 ```
 
-```aura width=120 height=44 link="https://github.com/collectioneur" inline align=center
-<SocialMediaButton
-  icon="https://cdn.simpleicons.org/github/ffffff"
-  text="GitHub"
-  backgroundColor="#141414"
-  width={120}
-  height={44}
-  gradientStops={[
-    { offset: '0%', color: '#ffffff' },
-    { offset: '10%', color: '#111111' },
-    { offset: '50%', color: '#eeeeee' },
-    { offset: '60%', color: '#ffffff' },
-    { offset: '80%', color: '#111111' },
-    { offset: '100%', color: '#555555' },
-  ]}
-/>
+```aura width=128 height=44 link="[https://github.com/aysimagrkn](https://github.com/aysimagrkn)" inline align=center
+<SocialMediaButton '#d8b4fe' '#fde68a' '#ffffff' '0%', '100%', '50%', ]} backgroundColor="#120c2b" color: gradientStops="{[" height="{44}" icon="[https://cdn.simpleicons.org/github/ffffff](https://cdn.simpleicons.org/github/ffffff)" offset: text="GitHub" width="{128}" { },/>
 ```
 
-```aura width=138 height=44 link="https://x.com/collectioneur" inline align=center
-<SocialMediaButton
-  icon="https://cdn.simpleicons.org/x/ffffff"
-  text="X.com"
-  backgroundColor="#141414"
-  width={138}
-  height={44}
-  gradientStops={[
-    { offset: '0%', color: '#ffffff' },
-    { offset: '10%', color: '#111111' },
-    { offset: '50%', color: '#eeeeee' },
-    { offset: '60%', color: '#ffffff' },
-    { offset: '80%', color: '#111111' },
-    { offset: '100%', color: '#555555' },
-  ]}
-/>
-```
-
-```aura width=130 height=44 link="https://t.me/collectioneur" inline align=center
-<SocialMediaButton
-  icon="https://cdn.simpleicons.org/telegram/26A5E4"
-  text="Telegram"
-  backgroundColor="#0a2939"
-  width={130}
-  height={44}
-  gradientStops={[
-    { offset: '0%', color: '#ffffff' },
-    { offset: '10%', color: '#111111' },
-    { offset: '50%', color: '#eeeeee' },
-    { offset: '60%', color: '#26A5E4' },
-    { offset: '80%', color: '#111111' },
-    { offset: '100%', color: '#555555' },
-  ]}
-/>
-```
-
-```aura width=110 height=44 link="mailto:hello@collectioneur.dev" inline align=center
-<SocialMediaButton
-  icon="https://cdn.simpleicons.org/gmail/EA4335"
-  text="Email"
-  backgroundColor="#2b0a0a"
-  width={110}
-  height={44}
-  gradientStops={[
-    { offset: '0%', color: '#ffffff' },
-    { offset: '10%', color: '#111111' },
-    { offset: '50%', color: '#eeeeee' },
-    { offset: '60%', color: '#EA4335' },
-    { offset: '80%', color: '#111111' },
-    { offset: '100%', color: '#555555' },
-  ]}
-/>
+```aura width=136 height=44 link="mailto:aysimagorkan@gmail.com" inline align=center
+<SocialMediaButton '#d8b4fe' '#fde68a' '#ffffff' '0%', '100%', '50%', ]} backgroundColor="#091329" color: gradientStops="{[" height="{44}" icon="[https://cdn.simpleicons.org/gmail/fde68a](https://cdn.simpleicons.org/gmail/fde68a)" offset: text="Email" width="{136}" { },/>
 ```
